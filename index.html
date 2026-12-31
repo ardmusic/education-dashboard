@@ -19,10 +19,10 @@ button{cursor:pointer}
 .brand-sub{color:var(--muted);font-size:12px}
 .nav{padding:12px;display:grid;gap:6px;overflow:auto}
 .nav-btn{border:0;background:transparent;color:var(--text);padding:10px 12px;border-radius:12px;text-align:right;display:flex;align-items:center;gap:10px}
-.nav-btn:hover,.nav-btn.active{background:color-mix(in srgb,var(--brand-orange) 12%,transparent);color:var(--brand-orange)}
+.nav-btn:hover,.nav-btn.active{background:rgba(242,101,34,.12);color:var(--brand-orange)}
 .main{margin-right:260px;min-height:100vh;transition:margin .25s ease}
 .main.expanded{margin-right:0}
-.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .topbar-logo{width:38px;height:38px;object-fit:contain;border-radius:10px;background:#fff}
 .icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
@@ -33,7 +33,7 @@ button{cursor:pointer}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
 .card h2,.card h3{margin:0 0 12px}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.kpi{border:1px solid var(--border);border-radius:14px;padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand-orange) 8%,var(--surface)),var(--surface))}
+.kpi{border:1px solid var(--border);border-radius:14px;padding:14px;background:linear-gradient(135deg,rgba(242,101,34,.08),var(--surface))}
 .kpi-label{color:var(--muted);font-size:13px}
 .kpi-value{font-size:24px;font-weight:700;margin-top:6px}
 .kpi-hint{color:var(--muted);font-size:12px;margin-top:4px}
@@ -49,13 +49,13 @@ button{cursor:pointer}
 .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
 table{width:100%;border-collapse:collapse;background:var(--surface);min-width:720px}
 th,td{padding:10px;border-bottom:1px solid var(--border);text-align:justify;vertical-align:top}
-th{background:color-mix(in srgb,var(--brand-gray) 8%,var(--surface));cursor:pointer;white-space:nowrap}
-tr:hover td{background:color-mix(in srgb,var(--brand-yellow) 8%,transparent)}
+th{background:rgba(88,89,91,.08);cursor:pointer;white-space:nowrap}
+tr:hover td{background:rgba(255,199,44,.08)}
 .pagination{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;background:color-mix(in srgb,var(--brand-gray) 12%,transparent)}
-.badge.pending{background:color-mix(in srgb,var(--brand-yellow) 25%,transparent)}
-.badge.approved{background:color-mix(in srgb,var(--brand-green) 20%,transparent)}
-.badge.rejected{background:color-mix(in srgb,#dc2626 18%,transparent)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;background:rgba(88,89,91,.12)}
+.badge.pending{background:rgba(255,199,44,.25)}
+.badge.approved{background:rgba(76,175,80,.20)}
+.badge.rejected{background:rgba(220,38,38,.18)}
 .empty{padding:36px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}
 .empty img{width:90px;height:90px;object-fit:contain;margin-bottom:10px}
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -72,7 +72,7 @@ tr:hover td{background:color-mix(in srgb,var(--brand-yellow) 8%,transparent)}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .calendar-cell{min-height:90px;border:1px solid var(--border);border-radius:10px;padding:6px;background:var(--surface)}
 .calendar-cell .day{font-weight:700;color:var(--brand-orange)}
-.event{font-size:12px;margin-top:4px;padding:4px 6px;border-radius:8px;background:color-mix(in srgb,var(--brand-orange) 12%,transparent)}
+.event{font-size:12px;margin-top:4px;padding:4px 6px;border-radius:8px;background:rgba(242,101,34,.12)}
 .list{display:grid;gap:8px}
 .list-item{border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--surface)}
 .muted{color:var(--muted)}
@@ -80,7 +80,7 @@ tr:hover td{background:color-mix(in srgb,var(--brand-yellow) 8%,transparent)}
 .text-success{color:var(--brand-green)}
 .hidden{display:none!important}
 @media(max-width:900px){.sidebar{transform:translateX(100%)}.sidebar.open{transform:translateX(0)}.main{margin-right:0}.filters{margin-inline-start:0;width:100%}.content{padding:12px}}
-@media print{.sidebar,.topbar,.toolbar,.btn,.pagination,.no-print{display:none!important}.main{margin:0}.content{padding:0}.card{box-shadow:none;border:0}body{background:#fff;color:#000}}
+@media print{.sidebar,.topbar,.toolbar,.btn,.pagination,.no-print{display:none!important}.main{margin:0;transition:none}.content{padding:0}.card{box-shadow:none;border:0}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -913,7 +913,7 @@ async function confirmImport() { if (!importDraft) return; const valid = importD
 function renderFilters() { const setOptions = (id, values, allLabel) => { const select = document.getElementById(id); const current = select.value; select.innerHTML = `<option value="">${allLabel}</option>` + values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join(''); select.value = current; }; setOptions('filterBranch', [...new Set([...DEFAULT_BRANCHES, ...state.courses.map(c => c.branch), ...state.learners.map(l => l.branch)].filter(Boolean))], 'همه شعب'); setOptions('filterCenter', [...new Set([...state.courses.map(c => c.center), ...state.learners.map(l => l.center)].filter(Boolean))], 'همه مراکز'); setOptions('filterCourse', [...new Set([...state.courses.map(c => c.courseTitle), ...state.learners.map(l => l.courseTitle)].filter(Boolean))], 'همه دوره‌ها'); }
 function renderReport() { const type = document.getElementById('reportType').value; const content = document.getElementById('reportContent'); if (type === 'kpis') { const items = computeAdditionalKPIs(); reportRows = items.map(i => ({ label: i.label, value: i.value })); reportColumns = [{ key: 'label', label: 'شاخص' }, { key: 'value', label: 'مقدار' }]; content.innerHTML = `<div class="kpi-grid">${items.map(i => kpiCard(i.label, i.value, '')).join('')}</div>`; return; } if (type === 'branches') { const branches = [...new Set([...DEFAULT_BRANCHES, ...state.courses.map(c => c.branch), ...state.learners.map(l => l.branch)].filter(Boolean))]; reportRows = branches.map(branch => { const learners = state.learners.filter(l => l.branch === branch); const courses = state.courses.filter(c => c.branch === branch); const hours = sum(learners.map(l => num(l.hours))); const cost = sum(learners.map(l => num(l.cost))); const headcount = getBranchHeadcount(branch); const personnel = new Set(learners.map(l => l.personnelCode).filter(Boolean)).size; return { branch, hours, cost, perCapita: headcount ? hours / headcount : 0, penetration: headcount ? personnel / headcount : 0, classes: courses.length }; }); reportColumns = [{ key: 'branch', label: 'شعبه' }, { key: 'hours', label: 'ساعت آموزش' }, { key: 'cost', label: 'هزینه' }, { key: 'perCapita', label: 'سرانه آموزش' }, { key: 'penetration', label: 'نرخ نفوذ' }, { key: 'classes', label: 'کلاس‌ها' }]; content.innerHTML = simpleTable(reportRows, reportColumns); return; } if (type === 'courses') { reportRows = getFilteredRows(state.courses); reportColumns = courseColumns; content.innerHTML = simpleTable(reportRows, reportColumns); return; } if (type === 'effectiveness') { const k = computeKPIs(); reportRows = [{ label: 'واکنشی', value: k.reaction }, { label: 'یادگیری', value: k.learning }, { label: 'رفتاری', value: k.behavior }, { label: 'کل', value: k.overall }]; reportColumns = [{ key: 'label', label: 'بعد' }, { key: 'value', label: 'مقدار' }]; content.innerHTML = `<div class="kpi-grid">${reportRows.map(r => kpiCard(r.label, faNum(r.value), '')).join('')}</div><div class="card" style="margin-top:16px"><div class="chart-box"><canvas id="reportEffectChart"></canvas></div></div>`; chartRefs.forEach(c => c.destroy()); chartRefs = []; chartRefs.push(new Chart(document.getElementById('reportEffectChart'), { type: 'radar', data: { labels: reportRows.map(r => r.label), datasets: [{ label: 'اثربخشی', data: reportRows.map(r => r.value), borderColor: '#F26522', backgroundColor: 'rgba(242,101,34,.2)' }] }, options: { responsive: true, maintainAspectRatio: false } })); return; } const rows = getFilteredBudgets(); reportRows = rows; reportColumns = budgetColumns; content.innerHTML = simpleTable(rows, budgetColumns); }
 function exportReportExcel() { if (!reportRows.length) return toast('گزارشی برای Export نیست'); const data = reportRows.map(row => { const out = {}; reportColumns.forEach(c => out[c.label] = cellRawValue(row, c)); return out; }); const ws = XLSX.utils.json_to_sheet(data); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Report'); XLSX.writeFile(wb, 'report.xlsx'); }
-async function exportReportPDF() { const element = document.getElementById('reportContent'); if (!element.innerHTML.trim()) return toast('گزارشی برای PDF نیست'); const canvas = await html2canvas(element, { backgroundColor: '#ffffff', scale: 2 }); const img = canvas.toDataURL('image/png'); const pdf = new jspdf.jsPDF('p', 'mm', 'a4'); const pageWidth = pdf.internal.pageSize.getWidth(); const pageHeight = pdf.internal.pageSize.getHeight(); const imgWidth = pageWidth; const imgHeight = canvas.height * imgWidth / canvas.width; let heightLeft = imgHeight; let position = 0; pdf.addImage(img, 'PNG', 0, position, imgWidth, imgHeight); heightLeft -= pageHeight; while (heightLeft > 0) { position -= pageHeight; pdf.addPage(); pdf.addImage(img, 'PNG', 0, position, imgWidth, imgHeight); heightLeft -= pageHeight; } pdf.save('report.pdf'); }
+async function exportReportPDF() { const element = document.getElementById('reportContent'); if (!element.innerHTML.trim()) return toast('گزارشی برای PDF نیست'); const canvas = await html2canvas(element, { backgroundColor: '#ffffff', scale: 2 }); const img = canvas.toDataURL('image/jpeg', 0.9); const pdf = new jspdf.jsPDF('p', 'mm', 'a4'); const pageWidth = pdf.internal.pageSize.getWidth(); const pageHeight = pdf.internal.pageSize.getHeight(); const imgWidth = pageWidth; const imgHeight = canvas.height * imgWidth / canvas.width; let heightLeft = imgHeight; let position = 0; pdf.addImage(img, 'JPEG', 0, position, imgWidth, imgHeight); heightLeft -= pageHeight; while (heightLeft > 0) { position -= pageHeight; pdf.addPage(); pdf.addImage(img, 'JPEG', 0, position, imgWidth, imgHeight); heightLeft -= pageHeight; } pdf.save('report.pdf'); }
 function exportJSONBackup() { downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), `alifard-backup-${Date.now()}.json`); }
 function exportExcelBackup() { const wb = XLSX.utils.book_new(); [['learners', state.learners], ['courses', state.courses], ['needsStatic', state.needsStatic], ['needsDynamic', state.needsDynamic], ['budgets', state.budgets], ['approvals', state.approvals], ['review', state.review]].forEach(([name, rows]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), name)); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([state.settings]), 'settings'); XLSX.writeFile(wb, `alifard-backup-${Date.now()}.xlsx`); }
 function autoBackup() { const backup = JSON.stringify(state, null, 2); localStorage.setItem('alifard-auto-backup', backup); downloadBlob(new Blob([backup], { type: 'application/json' }), `auto-backup-${Date.now()}.json`); }
